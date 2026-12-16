@@ -1,0 +1,25 @@
+class Solution:
+    def findMedianSortedArrays(self, A: List[int], B: List[int]) -> float:
+        if len(A) > len(B):
+            A, B = B, A
+        m, n = len(A), len(B)
+        half = (m + n) // 2
+        l, r = -1, m -1
+
+        while l <= r:
+            i = (l + r) // 2
+            j = half - i -2
+
+            Aleft = A[i] if i >= 0 else float("-inf")
+            Aright = A[i + 1] if i + 1 < m else float("inf")
+            Bleft = B[j] if j >= 0 else float("-inf")
+            Bright = B[j + 1] if j + 1 < n else float("inf")
+
+            if Aleft <= Bright and Bleft <= Aright:
+                if (m + n) % 2:
+                    return min(Aright, Bright)
+                return (max(Aleft, Bleft) + min(Aright, Bright)) / 2
+            elif Aleft > Bright:
+                r = i - 1
+            else:
+                l = i + 1
